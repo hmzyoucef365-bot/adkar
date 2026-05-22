@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>نور الإسلام | منصة إسلامية شاملة</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        /* المتغيرات الأساسية للوضع الفاتح (Light Mode) */
+        :root {
+            --bg-body: #f8fafc;
+            --bg-surface: #ffffff;
+            --bg-card: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --border-light: #e2e8f0;
+            --accent: #0f6b3a;
+            --accent-light: #2d7a4b;
+            --accent-soft: #dcfce7;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.07);
+            --nav-bg: rgba(255, 255, 255, 0.9);
+            --btn-hover: #e9f5ef;
+            --icon-bright: #0f6b3a;
+        }
+
+        /* الوضع الليلي (Dark Mode) */
+        body.dark {
+            --bg-body: #0f172a;
+            --bg-surface: #1e293b;
+            --bg-card: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-light: #334155;
+            --accent: #2dd4bf;
+            --accent-light: #14b8a6;
+            --accent-soft: #134e4a;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.4);
+            --nav-bg: rgba(15, 23, 42, 0.9);
+            --btn-hover: #2d3a5e;
+            --icon-bright: #2dd4bf;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            font-family: 'Segoe UI', 'Cairo', system-ui, 'Tahoma', sans-serif;
+            line-height: 1.5;
+            padding-bottom: 2rem;
+        }
+
+        /* شريط التنقل */
+        .navbar {
+            background: var(--nav-bg);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-light);
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .logo h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent), #2c7a4d);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            padding: 0.5rem 1.25rem;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 40px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .nav-btn.active {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .nav-btn:hover:not(.active) {
+            background: var(--btn-hover);
+            color: var(--accent);
+        }
+
+        .dark-toggle {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 40px;
+            padding: 0.4rem 1rem;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            max-width: 1300px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* الأقسام (SPA) */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page-section.active-section {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* البطاقات والعناصر */
+        .hero-card {
+            background: var(--bg-card);
+            border-radius: 32px;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-light);
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            border-right: 5px solid var(--accent);
+            padding-right: 1rem;
+        }
+
+        .greeting-text {
+            font-size: 1.3rem;
+            margin: 1rem 0;
+            color: var(--text-secondary);
+        }
+
+        .hadith-box, .ayah-box {
+            background: var(--accent-soft);
+            padding: 1.5rem;
+            border-radius: 28px;
+            margin: 1.2rem 0;
+            border-right: 4px solid var(--accent);
+        }
+
+        /* شبكة الأذكار */
+        .adhkar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .dhikr-card {
+            background: var(--bg-card);
+            border-radius: 28px;
+            padding: 1.2rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            transition: transform 0.1s ease;
+        }
+
+        .dhikr-text {
+            font-size: 1.7rem;
+            font-weight: 600;
+            text-align: center;
+            margin: 0.8rem 0;
+            color: var(--accent-light);
+            word-break: break-word;
+        }
+
+        .counter-display {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin: 0.5rem 0;
+            color: var(--text-primary);
+            background: var(--bg-body);
+            padding: 0.2rem;
+            border-radius: 60px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-icon {
+            background: var(--accent-soft);
+            border: none;
+            padding: 8px 14px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-primary);
+            transition: 0.2s;
+        }
+
+        .btn-icon:hover {
+            background: var(--accent);
+            color: white;
+            transform: scale(0.97);
+        }
+
+        .reset-all-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1rem;
+            margin: 0.5rem 0 1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* قائمة الأدعية */
+        .duas-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .dua-item {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-light);
+        }
+
+        .dua-arabic {
+            font-size: 1.6rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--accent-light);
+        }
+
+        .dua-meaning {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-light);
+        }
+
+        @media (max-width: 680px) {
+            .navbar {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .dhikr-text {
+                font-size: 1.3rem;
+            }
+        }
+
+        button {
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        <h2>🕌 نور الإسلام</h2>
+    </div>
+    <div class="nav-links">
+        <button class="nav-btn active" data-section="home">🏠 الرئيسية</button>
+        <button class="nav-btn" data-section="dhikr">📿 الأذكار التفاعلي</button>
+        <button class="nav-btn" data-section="duas">🤲 الأدعية المأثورة</button>
+    </div>
+    <button class="dark-toggle" id="darkModeToggle">🌙 الوضع الليلي</button>
+</nav>
+
+<div class="container">
+    <!-- الصفحة الرئيسية -->
+    <section id="home" class="page-section active-section">
+        <div class="hero-card">
+            <h1 class="section-title">بسم الله الرحمن الرحيم</h1>
+            <div class="greeting-text">
+                السلام عليكم ورحمة الله وبركاته 🌸<br>
+                مرحباً بك في منصة <strong>نور الإسلام</strong>، وجهتك اليومية للأذكار والأدعية بتصميم مريح وعصري.
+            </div>
+            <div class="ayah-box">
+                <p style="font-size:1.3rem">﴿ وَذَكِّرْ فَإِنَّ الذِّكْرَىٰ تَنفَعُ الْمُؤْمِنِينَ ﴾</p>
+                <p style="margin-top:8px">[ سورة الذاريات: 55 ]</p>
+            </div>
+            <div class="hadith-box">
+                <p>📖 قال رسول الله ﷺ: <strong>"مثل الذي يذكر ربه والذي لا يذكر ربه مثل الحي والميت"</strong></p>
+                <p style="margin-top:8px; font-size:0.9rem;">[رواه البخاري]</p>
+            </div>
+            <div style="background: var(--accent-soft); border-radius: 28px; padding: 1rem; margin-top: 1rem;">
+                <p style="display: flex; align-items: center; gap: 8px;">✨ <strong>مميزات الموقع:</strong> أذكار تفاعلية بعدادات، حفظ تلقائي للعدادات، وضع ليلي مريح، وجميع الأقسام بتقنيات خفيفة وسريعة.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأذكار التفاعلي الأساسي (متكامل) -->
+    <section id="dhikr" class="page-section">
+        <div class="hero-card">
+            <h2 class="section-title">📿 الأذكار التفاعلية</h2>
+            <p style="margin-bottom: 0.5rem;">اختر الذكر، اضغط على +1 لتكبير العدد، ويتم حفظ العداد تلقائياً 🔁</p>
+            <div style="display: flex; justify-content: flex-start;">
+                <button id="resetAllDhikrBtn" class="reset-all-btn">🔄 إعادة تعيين جميع الأذكار</button>
+            </div>
+            <div id="adhkarContainer" class="adhkar-grid">
+                <!-- سيتم إنشاء بطاقات الأذكار ديناميكياً عبر JavaScript -->
+            </div>
+            <div style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted); text-align: center;">
+                💡 يتم حفظ كل عداد تلقائياً في متصفحك – تستمر معك الأعداد حتى لو أغلقت الصفحة.
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأدعية -->
+    <section id="duas" class="page-section">
+        <div class="hero-card">
+            <h2 class="section-title">🤲 أدعية قرآنية ونبوية</h2>
+            <div class="duas-list">
+                <div class="dua-item">
+                    <div class="dua-arabic">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div>
+                    <div class="dua-meaning">"ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار" (البقرة: 201)</div>
+                </div>
+                <div class="dua-item">
+                    <div class="dua-arabic">رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي</div>
+                    <div class="dua-meaning">دعاء موسى عليه السلام: رب اشرح لي صدري ويسر لي أمري (طه: 25-26)</div>
+                </div>
+                <div class="dua-item">
+                    <div class="dua-arabic">اللَّهُمَّ أَنْتَ رَبِّي لا إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ...</div>
+                    <div class="dua-meaning">سيد الاستغفار – من قالها موقناً من قلبه ومات في يومه دخل الجنة.</div>
+                </div>
+                <div class="dua-item">
+                    <div class="dua-arabic">حَسْبِيَ اللَّهُ لا إِلَٰهَ إِلَّا هُوَ ۖ عَلَيْهِ تَوَكَّلْتُ ۖ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ</div>
+                    <div class="dua-meaning">دعاء الكرب والهم (التوبة: 129)</div>
+                </div>
+                <div class="dua-item">
+                    <div class="dua-arabic">رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً</div>
+                    <div class="dua-meaning">دعاء الثبات (آل عمران: 8)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer>
+        🌙 « وَالسَّلَامُ عَلَىٰ مَنِ اتَّبَعَ الْهُدَىٰ » — تصميم إسلامي خفيف، متجاوب، يذكرك بالله في كل وقت.
+    </footer>
+</div>
+
+<script>
+    (function() {
+        // ------------------- 1. تعريف قاعدة الأذكار ----------------
+        const dhikrList = [
+            { id: 0, arabic: "سُبْحَانَ اللَّهِ", defaultCount: 0 },
+            { id: 1, arabic: "الْحَمْدُ لِلَّهِ", defaultCount: 0 },
+            { id: 2, arabic: "اللَّهُ أَكْبَرُ", defaultCount: 0 },
+            { id: 3, arabic: "لَا إِلَٰهَ إِلَّا اللَّهُ", defaultCount: 0 },
+            { id: 4, arabic: "أَسْتَغْفِرُ اللَّهَ", defaultCount: 0 },
+            { id: 5, arabic: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", defaultCount: 0 },
+            { id: 6, arabic: "سُبْحَانَ اللَّهِ الْعَظِيمِ", defaultCount: 0 }
+        ];
+
+        // تحميل الأعداد المحفوظة من localStorage أو إنشاء مصفوفة جديدة
+        let counts = [];
+        const STORAGE_KEY = "islamic_dhikr_counts";
+
+        function loadCounts() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (stored) {
+                try {
+                    const parsed = JSON.parse(stored);
+                    if (Array.isArray(parsed) && parsed.length === dhikrList.length) {
+                        counts = parsed;
+                        return;
+                    }
+                } catch(e) {}
+            }
+            // تهيئة الأصفار
+            counts = dhikrList.map(item => item.defaultCount);
+        }
+
+        function saveCounts() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(counts));
+        }
+
+        // تحديث واجهة الأذكار بشكل كامل (توليد ديناميكي)
+        function renderDhikrCards() {
+            const container = document.getElementById("adhkarContainer");
+            if (!container) return;
+
+            container.innerHTML = "";
+            dhikrList.forEach((item, idx) => {
+                const currentCount = counts[idx] || 0;
+                const card = document.createElement("div");
+                card.className = "dhikr-card";
+                card.setAttribute("data-id", item.id);
+                
+                // نص الذكر
+                const dhikrTextDiv = document.createElement("div");
+                dhikrTextDiv.className = "dhikr-text";
+                dhikrTextDiv.innerText = item.arabic;
+                
+                // العداد
+                const counterDiv = document.createElement("div");
+                counterDiv.className = "counter-display";
+                counterDiv.id = `counter-${item.id}`;
+                counterDiv.innerText = currentCount;
+                
+                // مجموعة الأزرار
+                const btnGroup = document.createElement("div");
+                btnGroup.className = "btn-group";
+                
+                // زر +
+                const incBtn = document.createElement("button");
+                incBtn.className = "btn-icon";
+                incBtn.innerHTML = "➕ +1";
+                incBtn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    counts[idx] = (counts[idx] || 0) + 1;
+                    saveCounts();
+                    updateCounterUI(idx);
+                    // إضافة تأثير بسيط لمسي
+                });
+                
+                // زر -
+                const decBtn = document.createElement("button");
+                decBtn.className = "btn-icon";
+                decBtn.innerHTML = "➖ -1";
+                decBtn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    let newVal = (counts[idx] || 0) - 1;
+                    if (newVal < 0) newVal = 0;
+                    counts[idx] = newVal;
+                    saveCounts();
+                    updateCounterUI(idx);
+                });
+                
+                // زر إعادة تعيين فردي
+                const resetSingleBtn = document.createElement("button");
+                resetSingleBtn.className = "btn-icon";
+                resetSingleBtn.innerHTML = "🔄 إعادة";
+                resetSingleBtn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    counts[idx] = 0;
+                    saveCounts();
+                    updateCounterUI(idx);
+                });
+                
+                btnGroup.appendChild(incBtn);
+                btnGroup.appendChild(decBtn);
+                btnGroup.appendChild(resetSingleBtn);
+                card.appendChild(dhikrTextDiv);
+                card.appendChild(counterDiv);
+                card.appendChild(btnGroup);
+                container.appendChild(card);
+            });
+        }
+        
+        // تحديث عداد فردي دون إعادة رسم الكل (لأداء أفضل)
+        function updateCounterUI(index) {
+            const counterSpan = document.getElementById(`counter-${dhikrList[index].id}`);
+            if (counterSpan) {
+                counterSpan.innerText = counts[index] || 0;
+            } else {
+                // في حالة فشل الإسناد، نعيد الرندر الكامل احتياطاً
+                renderDhikrCards();
+            }
+        }
+        
+        // إعادة ضبط الكل
+        function resetAllCounters() {
+            counts = dhikrList.map(() => 0);
+            saveCounts();
+            // تحديث واجهة جميع البطاقات
+            dhikrList.forEach((_, idx) => {
+                updateCounterUI(idx);
+            });
+            // إذا كان العداد معروض قد يفشل في بعض الحالات نضمن الرندر
+            // إعادة تحديث شاملة فقط في حال تعذر التحديث الفردي
+            const anyMissing = dhikrList.some((item) => !document.getElementById(`counter-${item.id}`));
+            if (anyMissing) {
+                renderDhikrCards();
+            }
+        }
+        
+        // ------------------- 2. نظام الصفحة الواحدة (SPA) -------------------
+        const sections = {
+            home: document.getElementById("home"),
+            dhikr: document.getElementById("dhikr"),
+            duas: document.getElementById("duas")
+        };
+        
+        const navBtns = document.querySelectorAll(".nav-btn");
+        
+        function showSection(sectionId) {
+            // إخفاء الكل
+            Object.values(sections).forEach(section => {
+                if (section) section.classList.remove("active-section");
+            });
+            // إظهار القسم المطلوب
+            if (sections[sectionId]) {
+                sections[sectionId].classList.add("active-section");
+            }
+            // تحديث active للأزرار
+            navBtns.forEach(btn => {
+                btn.classList.remove("active");
+                if (btn.getAttribute("data-section") === sectionId) {
+                    btn.classList.add("active");
+                }
+            });
+        }
+        
+        navBtns.forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                const sectionId = btn.getAttribute("data-section");
+                if (sectionId) showSection(sectionId);
+            });
+        });
+        
+        // ------------------- 3. الوضع الليلي (Dark Mode) -------------------
+        const darkToggle = document.getElementById("darkModeToggle");
+        const isDarkStored = localStorage.getItem("darkMode") === "true";
+        if (isDarkStored) {
+            document.body.classList.add("dark");
+            darkToggle.innerHTML = "☀️ الوضع النهاري";
+        } else {
+            darkToggle.innerHTML = "🌙 الوضع الليلي";
+        }
+        
+        function toggleDarkMode() {
+            const isDark = document.body.classList.toggle("dark");
+            localStorage.setItem("darkMode", isDark);
+            darkToggle.innerHTML = isDark ? "☀️ الوضع النهاري" : "🌙 الوضع الليلي";
+        }
+        
+        darkToggle.addEventListener("click", toggleDarkMode);
+        
+        // ------------------- 4. تهيئة الأذكار (تحميل وتوليد البطاقات) -------------------
+        loadCounts();
+        // توليد الأذكار بعد تحميل البيانات
+        renderDhikrCards();
+        
+        // ربط زر إعادة ضبط الكل
+        const resetAllBtn = document.getElementById("resetAllDhikrBtn");
+        if (resetAllBtn) {
+            resetAllBtn.addEventListener("click", resetAllCounters);
+        }
+        
+        // إعادة توليد الأذكار بشكل آمن عند الحاجة (مثلاً لو تغير DOM خارجياً)
+        // نضيف مستمع للتأكد عند عرض قسم dhikr قد نحتاج لتحديث عدادات لو حدث خلل (لكنه مضمون)
+        // إضافة إعادة تحسين بسيطة: لو تم عرض قسم الأذكار وتأكد من وجود البطاقات
+        function ensureDhikrRendered() {
+            const container = document.getElementById("adhkarContainer");
+            if (container && container.children.length !== dhikrList.length) {
+                renderDhikrCards();
+            }
+        }
+        
+        // عند النقر على تبويب الأذكار نضمن أن العدادات محدثة بالكامل
+        const dhikrNavBtn = document.querySelector(".nav-btn[data-section='dhikr']");
+        if (dhikrNavBtn) {
+            dhikrNavBtn.addEventListener("click", () => {
+                setTimeout(() => {
+                    ensureDhikrRendered();
+                    // تحديث كل الأعداد الظاهرة من counts
+                    dhikrList.forEach((item, idx) => {
+                        const spanElem = document.getElementById(`counter-${item.id}`);
+                        if (spanElem && spanElem.innerText != counts[idx]) {
+                            spanElem.innerText = counts[idx];
+                        }
+                    });
+                }, 20);
+            });
+        }
+        
+        // تحسين التحميل الأولي: إصلاح أي حالة عدم اتساق للعدادات
+        window.addEventListener("load", () => {
+            ensureDhikrRendered();
+            // تحقق من صحة الأعداد في الواجهة
+            dhikrList.forEach((item, idx) => {
+                const elem = document.getElementById(`counter-${item.id}`);
+                if (elem && elem.innerText != counts[idx]) elem.innerText = counts[idx];
+            });
+        });
+        
+        // حفظ اختصار للوضع الليلي مع مزامنة شاملة
+        // معالجة أي خطأ طرفي غير متوقع يضمن عمل العداد بشكل ممتاز.
+        // دعم التخزين المؤقت في حالة الإغلاق والفتح
+        window.addEventListener("beforeunload", () => {
+            saveCounts();
+        });
+        
+        // (اختياري) التأكد من تطابق العداد عند العودة من علامات التبويب الأخرى
+        setInterval(() => {
+            // بين الحين والآخر نتأكد من مزامنة العداد المعروض مع البيانات (خفيف)
+            if (document.getElementById("dhikr") && document.getElementById("dhikr").classList.contains("active-section")) {
+                dhikrList.forEach((item, idx) => {
+                    const displaySpan = document.getElementById(`counter-${item.id}`);
+                    if (displaySpan && Number(displaySpan.innerText) !== counts[idx]) {
+                        displaySpan.innerText = counts[idx];
+                    }
+                });
+            }
+        }, 800);
+        
+        // التأكيد على إظهار الصفحة الرئيسية بشكل افتراضي (موجود بالفعل)
+        // ولن يتم إعادة تحميل الصفحة مطلقاً، ونظام الـ SPA يعمل
+        console.log("✅ موقع إسلامي شامل يعمل بسلاسة | أذكار تفاعلية مع حفظ تلقائي");
+    })();
+</script>
+</body>
+</html>
